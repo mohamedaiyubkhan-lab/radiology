@@ -1,0 +1,816 @@
+.data-manager {
+    width: 100%;
+}
+
+.data-manager-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.data-manager-header h2 {
+    margin: 0 0 6px;
+    color: #172554;
+}
+
+.data-manager-header p {
+    margin: 0;
+    color: #64748b;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.primary-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.data-manager-toolbar {
+    margin-bottom: 18px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 380px;
+    padding: 10px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+}
+
+.data-manager-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.data-manager-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.data-manager-table th,
+.data-manager-table td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+.data-manager-table th {
+    background: #eff6ff;
+    color: #1e3a8a;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.action-buttons button,
+.close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    padding: 7px;
+    cursor: pointer;
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.action-buttons button:last-child {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.empty-state {
+    text-align: center !important;
+    padding: 35px !important;
+    color: #64748b;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.data-manager-modal {
+    width: min(850px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+    border-radius: 12px;
+    background: white;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #172554;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2563eb;
+}
+
+.form-group input[readonly] {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.form-error {
+    margin-top: 14px;
+    color: #dc2626;
+    font-size: 14px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+    .data-manager-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Report Entry date filters */
+
+.report-date-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.report-date-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 10px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.report-date-field svg {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.report-date-field label {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.report-date-field input {
+    width: 135px;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #1e293b;
+    font: inherit;
+}
+
+.date-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.date-reset-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.report-date-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+}
+
+.report-date-summary strong {
+    color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .report-date-filters {
+        width: 100%;
+    }
+
+    .report-date-field {
+        flex: 1;
+    }
+
+    .report-date-field input {
+        width: 100%;
+    }
+
+    .report-date-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .report-date-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .report-date-field,
+    .date-reset-btn {
+        width: 100%;
+    }
+}
+
+/* Report Entry date filters */
+
+.report-date-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.report-date-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 10px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.report-date-field svg {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.report-date-field label {
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.report-date-field input {
+    width: 135px;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #1e293b;
+    font: inherit;
+}
+
+.date-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid #dce2ea;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.date-reset-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.report-date-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+}
+
+.report-date-summary strong {
+    color: #1e293b;
+}
+
+@media (max-width: 768px) {
+    .report-date-filters {
+        width: 100%;
+    }
+
+    .report-date-field {
+        flex: 1;
+    }
+
+    .report-date-field input {
+        width: 100%;
+    }
+
+    .report-date-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .report-date-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .report-date-field,
+    .date-reset-btn {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   DATA MANAGER TOOLBAR
+===================================== */
+
+.data-manager .data-manager-toolbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.data-manager .search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 240px;
+    min-width: 220px;
+}
+
+/* =====================================
+   REPORT DATE FILTERS
+===================================== */
+
+.data-manager .report-date-filters {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    flex: 1 1 auto;
+}
+
+.data-manager .report-date-field {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    height: 43px !important;
+    min-width: 210px;
+    padding: 0 12px !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    box-sizing: border-box;
+}
+
+.data-manager .report-date-field svg {
+    width: 17px;
+    height: 17px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.data-manager .report-date-field label {
+    display: inline-block !important;
+    margin: 0 !important;
+    color: #475569 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+}
+
+.data-manager .report-date-field input[type="date"] {
+    display: block !important;
+    width: 130px !important;
+    min-width: 0 !important;
+    height: 35px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: #1e293b !important;
+    font-size: 13px !important;
+    cursor: pointer;
+}
+
+/* =====================================
+   TODAY RESET BUTTON
+===================================== */
+
+.data-manager .date-reset-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    height: 43px !important;
+    min-width: 85px;
+    padding: 0 15px !important;
+    margin: 0 !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    color: #334155 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.data-manager .date-reset-btn:hover {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+}
+
+.data-manager .date-reset-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* =====================================
+   DATE SUMMARY
+===================================== */
+
+.data-manager .report-date-summary {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: 100%;
+    padding: 12px 15px !important;
+    margin: 12px 0 16px !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px !important;
+    background: #f8fafc !important;
+    color: #475569 !important;
+    font-size: 13px !important;
+    box-sizing: border-box;
+}
+
+.data-manager .report-date-summary strong {
+    color: #1e293b !important;
+    font-weight: 700;
+}
+
+/* =====================================
+   TABLE RESPONSIVENESS
+===================================== */
+
+.data-manager .data-manager-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+    .data-manager .data-manager-toolbar {
+        align-items: stretch !important;
+        flex-direction: column !important;
+    }
+
+    .data-manager .search-box {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    .data-manager .report-date-filters {
+        justify-content: flex-start !important;
+        width: 100%;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+    .data-manager .report-date-filters {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        width: 100%;
+    }
+
+    .data-manager .report-date-field {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .data-manager .report-date-field input[type="date"] {
+        flex: 1;
+        width: 100% !important;
+    }
+
+    .data-manager .date-reset-btn {
+        width: 100% !important;
+    }
+
+    .data-manager .report-date-summary {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+}
+
+/* DATA MANAGER DATE FILTER LAYOUT */
+
+.data-manager .data-manager-toolbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+    margin: 20px 0 !important;
+}
+
+.data-manager .search-box {
+    flex: 1 1 280px;
+    max-width: 380px;
+    min-width: 220px;
+}
+
+/* Date filter container */
+
+.data-manager .report-date-filters {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    margin-left: auto;
+}
+
+/* Individual date fields */
+
+.data-manager .report-date-field {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: auto !important;
+    min-width: 220px;
+    height: 44px !important;
+    padding: 0 12px !important;
+    border: 1px solid #dbe2ea !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    box-sizing: border-box !important;
+}
+
+.data-manager .report-date-field svg {
+    width: 17px;
+    height: 17px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.data-manager .report-date-field label {
+    display: inline-block !important;
+    width: auto !important;
+    margin: 0 !important;
+    color: #475569 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    white-space: nowrap;
+}
+
+.data-manager .report-date-field input[type="date"] {
+    display: block !important;
+    width: 135px !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    color: #1e293b !important;
+    font-size: 13px !important;
+    box-shadow: none !important;
+    cursor: pointer;
+}
+
+/* Today button */
+
+.data-manager .date-reset-btn {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: auto !important;
+    min-width: 90px;
+    height: 44px !important;
+    padding: 0 15px !important;
+    margin: 0 !important;
+    border: 1px solid #dbe2ea !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    color: #334155 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+
+.data-manager .date-reset-btn:hover {
+    background: #f1f5f9 !important;
+}
+
+.data-manager .date-reset-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+/* Report summary */
+
+.data-manager .report-date-summary {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+    width: 100%;
+    padding: 12px 15px !important;
+    margin: 12px 0 16px !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.data-manager .report-date-summary strong {
+    color: #1e293b;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .data-manager .data-manager-toolbar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .data-manager .search-box {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .data-manager .report-date-filters {
+        justify-content: flex-start !important;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .data-manager .report-date-filters {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100%;
+    }
+
+    .data-manager .report-date-field {
+        width: 100% !important;
+        min-width: 0;
+    }
+
+    .data-manager .report-date-field input[type="date"] {
+        flex: 1;
+        width: 100% !important;
+    }
+
+    .data-manager .date-reset-btn {
+        width: 100% !important;
+    }
+}
